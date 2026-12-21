@@ -895,6 +895,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 }
 .cta-pulse{animation:ctaPulse 2.2s cubic-bezier(.4,0,.6,1) infinite}
 
+/* ── VIDEO POP-UP ────────────────────────────── */
+.video-modal{color:var(--white);background:transparent;border:0;padding:0;margin:auto;width:min(92vw,380px,calc(78vh*0.5625));max-height:96vh;overflow:visible}
+.video-modal::backdrop{backdrop-filter:blur(4px);background:rgba(8,40,80,0.72)}
+.video-modal[open]{animation:wa-modal-in 0.25s ease-out}
+.video-modal__box{position:relative;background:#000;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.video-modal video{display:block;width:100%;height:auto;max-height:78vh;aspect-ratio:9/16;object-fit:contain;background:#000}
+.video-modal__close{position:absolute;top:.5rem;right:.5rem;z-index:2;width:40px;height:40px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.video-modal__close:hover{background:rgba(0,0,0,.85)}
+.video-modal__sound{position:absolute;top:.6rem;left:.6rem;z-index:2;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 .85rem/1 var(--font-body,inherit);padding:.65rem .9rem;cursor:pointer}
+.video-modal__sound:hover{background:rgba(0,0,0,.85)}
+.video-modal__sound[hidden]{display:none}
+.video-modal__cta{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;border:0;background:var(--green-wa);color:#fff;font:700 1rem/1 var(--font-body,inherit);padding:1rem;cursor:pointer}
+.video-modal__cta:hover{filter:brightness(1.08)}
+
 /* ── WHATSAPP LEAD MODAL ─────────────────────── */
 .whatsapp-modal{color:var(--text);background:transparent;border:0;width:calc(100% - 2rem);max-width:440px;margin:auto;padding:0}
 .whatsapp-modal::backdrop{backdrop-filter:blur(4px);background:rgba(8,91,167,0.55)}
@@ -1770,6 +1784,15 @@ Alugar Agora
 </button>
 
 <!-- ===== WHATSAPP LEAD MODAL ===== -->
+<dialog id="video-modal" class="video-modal" aria-label="Vídeo institucional Chiller Peças">
+  <div class="video-modal__box">
+    <button type="button" class="video-modal__close" aria-label="Fechar vídeo" data-close-video>×</button>
+    <button type="button" class="video-modal__sound" id="video-sound" hidden>🔊 Ativar som</button>
+    <video id="video-popup" playsinline muted loop preload="none" poster="climatizadores-fotos/video-institucional-poster.jpg" controls controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
+    <button type="button" class="video-modal__cta" data-open-whatsapp-modal data-gtm-location="video-popup-whatsapp" data-wa-message="Olá! Vi o vídeo e gostaria de solicitar um orçamento de locação de climatizadores Chiller Peças">Pedir orçamento no WhatsApp</button>
+  </div>
+</dialog>
+
 <dialog id="whatsapp-modal" class="whatsapp-modal" aria-labelledby="wa-modal-title" aria-describedby="wa-modal-desc">
   <form class="whatsapp-modal__form" id="whatsapp-form" novalidate>
     <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
@@ -2265,6 +2288,45 @@ Alugar Agora
     for(var i=0;i<10;i++){ var d=document.createElement('div'); d.className='s hot'; d.style.cssText='left:4%;top:'+(12+i*8)+'%;width:'+(34+Math.random()*26)+'px;animation:hin '+(1.6+Math.random()*0.7)+'s linear '+(i*0.16)+'s infinite'; sim.appendChild(d); }
     for(var j=0;j<12;j++){ var c=document.createElement('div'); c.className='s cool'; c.style.cssText='left:60%;top:'+(10+j*7)+'%;width:'+(34+Math.random()*30)+'px;animation:cout '+(1.6+Math.random()*0.7)+'s linear '+(j*0.14)+'s infinite'; sim.appendChild(c); }
   }
+})();
+</script>
+<script>
+// Pop-up de vídeo: abre sozinho ao carregar a página, uma vez por sessão.
+(function(){
+  var dlg = document.getElementById('video-modal');
+  var vid = document.getElementById('video-popup');
+  var snd = document.getElementById('video-sound');
+  if(!dlg || !vid || typeof dlg.showModal !== 'function') return;
+  var SRC = 'climatizadores-fotos/video-institucional.mp4';
+  var seen = false;
+  try { seen = sessionStorage.getItem('videoPopupSeen') === '1'; } catch(e){}
+  if(seen) return;
+
+  function syncSound(){ snd.hidden = !vid.muted; }
+  function openPopup(){
+    if(dlg.open || document.querySelector('dialog[open]')) return;
+    try { sessionStorage.setItem('videoPopupSeen','1'); } catch(e){}
+    vid.src = SRC;
+    dlg.showModal();
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({event:'video_popup_open'});
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var p = vid.play();
+      if(p && p.catch) p.catch(function(){});
+    }
+    syncSound();
+  }
+  function closePopup(){ if(dlg.open) dlg.close(); }
+
+  dlg.addEventListener('close', function(){ vid.pause(); vid.removeAttribute('src'); vid.load(); });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) closePopup(); });
+  dlg.querySelector('[data-close-video]').addEventListener('click', closePopup);
+  dlg.querySelector('[data-open-whatsapp-modal]').addEventListener('click', closePopup);
+  snd.addEventListener('click', function(){ vid.muted = false; vid.volume = 1; vid.play().catch(function(){}); syncSound(); });
+  vid.addEventListener('volumechange', syncSound);
+
+  if(document.readyState === 'complete') openPopup();
+  else window.addEventListener('load', openPopup);
 })();
 </script>
 </body>
