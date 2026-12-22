@@ -676,8 +676,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .num-highlight .unit{font-size:clamp(16px,2vw,22px);font-weight:700;color:var(--text-muted)}
 
 /* ── MODELS SECTION (from LP4) ── */
-.models-section{background:var(--blue);padding:clamp(48px,8vw,96px) 0}
-.models-section .diff-title{color:#f0f4f8}
+.models-section{background:var(--white);padding:clamp(48px,8vw,96px) 0}
+.models-section .model-card{box-shadow:0 6px 24px rgba(6,61,110,.10)}
 .models-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .model-card{background:var(--white);border:1px solid #e8e8e8;border-radius:12px;padding:24px;text-align:center;transition:border-color 0.15s;position:relative;display:flex;flex-direction:column}
 .cta-model{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff;font-family:var(--font-body);font-weight:700;font-size:0.9rem;padding:12px 20px;border-radius:8px;margin-top:auto;transition:background 0.2s;text-decoration:none;min-height:44px}
@@ -692,7 +692,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .model-card .model-specs li strong{color:var(--text);font-weight:600}
 
 /* ── COMPARISON TABLE (from LP3) ── */
-.comparison{padding:clamp(3rem,6vw,5rem) 0}
+.comparison{padding:clamp(3rem,6vw,5rem) 0;border-top:1px solid #e8e8e8}
 .comparison-inner{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem)}
 .comparison h2{font-size:clamp(1.6rem,1.2rem + 2vw,2.75rem);font-weight:400;letter-spacing:0.01em;text-transform:uppercase;text-align:center;margin-bottom:2rem}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -734,22 +734,21 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .aplicacao-spec{font-size:0.8rem;color:#a3d5ef}
 
 /* ── SOCIAL SECTION (from LP5) ── */
-.social-section{padding:clamp(3rem,6vw,6rem) 0;background:var(--white);color:var(--text)}
-.social-section h2{color:var(--blue-deep);margin-bottom:2.5rem}
-.social-section .section-label-light{color:var(--orange)}
+.social-section{padding:clamp(3rem,6vw,6rem) 0;background:var(--blue-deep);color:#f0f4f8;border-top:1px solid rgba(255,255,255,.14)}
+.social-section h2{color:#f0f4f8;margin-bottom:2.5rem}
 .social-grid{display:grid;gap:1.5rem}
 @media(min-width:768px){.social-grid{grid-template-columns:repeat(3,1fr)}}
 /* ── VÍDEO NOS DEPOIMENTOS ───────────────────── */
 .social-video{display:grid;gap:1.5rem;justify-items:center;align-items:center;margin:0}
-.social-video__player{position:relative;width:min(100%,300px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(6,61,110,.25);border:1px solid rgba(16,139,209,0.35)}
+.social-video__player{position:relative;width:min(100%,300px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.4);border:1px solid rgba(16,139,209,0.35)}
 .social-video__player video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 .social-video__play{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,.05) 55%)}
 .social-video__play span{width:72px;height:72px;border-radius:999px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:1.7rem;padding-left:5px;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s}
 .social-video__play:hover span,.social-video__play:focus-visible span{transform:scale(1.08)}
 .social-video__play[hidden]{display:none}
 .social-video__text{text-align:center}
-.social-video__text h3{font-family:var(--font-heading);font-weight:400;color:var(--blue-deep);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .5rem;line-height:1.15}
-.social-video__text p{color:var(--text-muted);font-size:1rem;line-height:1.55;margin:0 0 1.25rem}
+.social-video__text h3{font-family:var(--font-heading);font-weight:400;color:#f0f4f8;font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .5rem;line-height:1.15}
+.social-video__text p{color:#d1eaf7;font-size:1rem;line-height:1.55;margin:0 0 1.25rem}
 @media(min-width:768px){
   .social-video{grid-template-columns:300px 1fr;gap:3rem;justify-items:stretch}
   .social-video__text{text-align:left}
@@ -1350,7 +1349,7 @@ Alugar Agora
 <section class="diff-section models-section" id="modelos">
 <div class="container">
 <h2 class="diff-title" style="text-align:center;max-width:none;margin:0 auto 10px;font-size:clamp(19px,4.6vw,44px)">Qual o tamanho do seu espaço?</h2>
-<p style="text-align:center;color:#d1eaf7;font-size:0.95rem;margin:0 auto clamp(28px,4vw,48px)">Temos o climatizador ideal para o seu período de locação</p>
+<p style="text-align:center;color:var(--text-muted);font-size:0.95rem;margin:0 auto clamp(28px,4vw,48px)">Temos o climatizador ideal para o seu período de locação</p>
 
 <div class="models-grid">
 <article class="model-card reveal">
